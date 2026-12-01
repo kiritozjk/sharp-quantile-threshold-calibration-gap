@@ -1,0 +1,3 @@
+PASS: 120 rational construction cases; 16650 interior fibre checks
+K=81, nominal probability 1/10: exact gap 99/125 in both directions
+Sharp limiting maximum checked at five square scale ratios.

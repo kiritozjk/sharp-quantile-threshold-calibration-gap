@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "Please cite this research note and reproducibility package."
+title: "Sharp global separation of conditional quantile and threshold calibration"
+type: software
+version: "0.1"
+authors:
+  - given-names: Jingkun
+    family-names: Zhang
+    affiliation: Independent Researcher
+    orcid: "https://orcid.org/0009-0002-5055-2527"
+repository-code: "https://github.com/kiritozjk/sharp-quantile-threshold-calibration-gap"
+abstract: "We determine sharp worst-case conditional calibration gaps in a bounded location-scale model with scale ratio K. Under exact calibration in either direction, the pointwise odds bound holds and its maximized gap (sqrt(K)-1)/(sqrt(K)+1) is sharp under global calibration, even for smooth compactly supported nonnegative predictive and outcome densities. With unrestricted K the supremum is one. The transfer bound and reweighting mechanism are prior work; our contribution is global sharpness in this family. No Gaussian-only, empirical, or priority claim."

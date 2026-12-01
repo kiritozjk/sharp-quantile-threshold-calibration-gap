@@ -1,0 +1,96 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\title{Sharp global separation of conditional quantile and threshold calibration}
+\author{Jingkun Zhang\\{\small Independent Researcher}\\{\small ORCID: 0009-0002-5055-2527}}
+\date{Research note v0.1 --- December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A November 2026 research note asks how large a threshold-calibration error can coexist with exact conditional quantile calibration, and conversely. We give sharp worst-case bounds for a location--scale forecast family with bounded scale ratio $K$. The maximal conditional probability discrepancy is $(\sqrt K-1)/(\sqrt K+1)$ in either direction, as a supremum over globally calibrated laws. With unrestricted scales it is one, even for smooth compactly supported nonnegative forecasts and outcomes. The change-of-conditioning mechanism and the scale-ratio transfer bound are prior work; our contribution is an explicit construction proving sharpness under all calibration constraints simultaneously. This is a population result, not a Gaussian-specific or empirical forecast-performance claim.
+\end{abstract}
+\section{Question and definitions}
+Conditional calibration diagnostics are routinely applied in probabilistic forecast verification \cite{gr,henzi}. Let $F$ be a random continuous predictive CDF, strictly increasing in the interior of its support, with inverse quantile $Q_a$ for $0<a<1$. Let $Y$ be the observed outcome. We use conditional quantile calibration in its continuous conditional exceedance form (CC):
+\[
+ \Prob(Y\le Q_a\mid Q_a)=a\quad\text{a.s. for every }a\in(0,1).
+\]
+Threshold calibration (TC) means
+\[
+ \Prob(Y\le t\mid F(t))=F(t)\quad\text{a.s. for every }t\in\mathbb R.
+\]
+The two notions are known to differ for continuously varying forecast families. Anonymous \cite{ep} gives smooth Gaussian examples and, in its public research summary, explicitly asks for the largest possible error in either direction. The same source describes the change-of-conditioning identity and a general density-ratio transfer bound (Proposition 7.2). We do not claim those ingredients as new. We resolve a precisely specified worst-case question with unrestricted forecast families, and a bounded scale-ratio version; not a maximum within the particular Gaussian family of \cite{ep}.
+
+\section{Sharp bounds}
+Fix $K>1$. Consider $M\sim\mathrm{Unif}[0,L]$ independent of a random scale $S\in[1,K]$, $L>K$. The forecast is the law of $M+SX$ where the base variable $X$ is supported on $[0,1]$, with positive continuous density in its interior and strictly increasing quantile $h$. Write $G_{m,s}(t)=\Prob(Y\le t\mid M=m,S=s)$. On common interior fibres $(a,t)$ define the CC and TC discrepancies as the conditional probabilities minus $a$, conditioning respectively on $Q_a=t$ and $F(t)=a$. We measure the supremum of absolute discrepancies in the essential sense over attainable interior fibres (Lebesgue measure in $(a,t)$); this avoids arbitrary values of conditional versions on null sets.
+\begin{theorem}
+If CC is exact, the conditional TC probability on almost every interior fibre lies in
+\begin{equation}
+ \left[\frac{a}{a+K(1-a)},\ \frac{Ka}{Ka+1-a}\right].\label{eq:odds}
+\end{equation}
+The same bound holds for CC probability given exact TC. Over the family allowing $L$ to vary (not for every prescribed fixed $L$), both endpoints are sharp as infimum and supremum at every fixed interior level $a$ in the sense of continuous versions on open fibre regions: examples with exact source calibration globally approach the endpoints. The sharp essential supremum of absolute discrepancy over these laws is
+\[
+ D(K)=\frac{\sqrt K-1}{\sqrt K+1}.
+\]
+In particular the unrestricted supremum is one. The lower constructions may have smooth compactly supported nonnegative forecast and outcome densities, and strictly positive densities within each support.
+\end{theorem}
+\begin{proof}
+Let $\nu$ be the law of $S$. For fixed $a$, the conditional distribution of $S$ given $Q_a=t$ is proportional to
+\[
+ {\bf1}_{0<t-sh(a)<L}\,\nu(ds).
+\]
+Indeed $Q_a=M+Sh(a)$ and translation of $M$ has unit Jacobian. For fixed $t$, the interior change of variables $m=t-sh(a)$ has absolute Jacobian $s h'(a)$. Thus the distribution of $S$ given $F(t)=a$ is proportional to the same measure weighted by $s$. In both conditional probabilities the integrand is $G_{t-sh(a),s}(t)\in[0,1]$. These expressions follow by disintegration against densities for each fixed level or threshold; Fubini gives their simultaneous validity almost everywhere on attainable interior fibres. The converse weighting is $1/s$. The forecast CDF has atoms at zero and one under threshold conditioning; these are not interior fibres, and our constructions are exact there as well.
+
+If $U\in[0,1]$ has expectation $a$ and a change of measure has weight $w\in[l,u]$ with $u/l=K$, its weighted expectation $b=\E(wU)/\E w$ satisfies
+\[
+ \frac{l a}{u(1-a)}\le\frac{b}{1-b}\le\frac{u a}{l(1-a)}.
+\]
+This follows by separately bounding $\E(wU)$ and $\E(w(1-U))$. Solving for $b$ gives \eqref{eq:odds} for either direction. The largest positive difference $Ka/(Ka+1-a)-a$ is at $a=1/(1+\sqrt K)$, by differentiation, and equals $D(K)$. The complementary substitution $a\mapsto1-a$ gives the negative bound. Both the pointwise interval and the maximized transfer bound are known; see Proposition 7.2 of \cite{ep}, building on \cite{cf}.
+\end{proof}
+\section{Globally calibrated extremizing sequences}
+We now establish sharpness, which cannot follow merely from an unconstrained change-of-measure bound: the same outcome law must be a valid CDF at all thresholds, and calibration must hold at every source level.
+
+Fix $a_0\in(0,1)$ and put $\rho=a_0/(1-a_0)$. Choose $\kappa\in(0,1)$ and $0<\delta<\min(a_0,1-a_0)(1-\kappa)$. Let $r$ be a continuous piecewise linear tent, zero outside $[\delta,1-\delta]$, with peak $\kappa(1-a_0)$ at $a_0$. Its two nonzero slopes satisfy $1+r'>0$ and $1-\rho r'>0$: the descending slope has absolute value $\kappa(1-a_0)/(1-\delta-a_0)<1$ and the ascending slope times $\rho$ is $\kappa a_0/(a_0-\delta)<1$. Convolve with a symmetric smooth compactly supported probability kernel of radius less than $\delta/2$. The support remains inside $(0,1)$, the slope inequalities persist uniformly with a strictly positive margin $\eta$, and the peak at $a_0$ approaches the unsmoothed value as the radius tends to zero. Below, $r$ denotes this smoothed tent.
+
+Use two scales $s_j\in\{1,K\}$, with regime probabilities $\pi_j>0$, independent of $M$. Put $r_1=r$, $r_2=-\rho r$. Choose a smooth cutoff $\chi(t)\in[0,1]$ supported inside $(K,L)$ and equal to one on a nonempty interval. By taking $L$ sufficiently large, its derivative can be made arbitrarily small. Define the true conditional CDF by
+\begin{equation}
+ G_{m,j}(t)=F_{m,j}(t)+\chi(t)r_j(F_{m,j}(t)),\label{eq:G}
+\end{equation}
+where $F_{m,j}$ is the issued CDF of $m+s_jX$. To verify that \eqref{eq:G} is a CDF, set $v=F_{m,j}(t)$, so $t=m+s_j h(v)$ in its support. Differentiation with respect to $v$ gives
+\[
+ 1+\chi(t)r_j'(v)+\chi'(t)s_j h'(v)r_j(v).
+\]
+The first two terms together are at least $\min(1,\eta)>0$. Since each residual is supported strictly inside $(0,1)$, $h'$ is bounded on that support. Choose the derivative of $\chi$ so the last term is at most half that margin in absolute value. The CDF is strictly increasing inside its support, equals zero and one at the endpoints, and has the same support as the forecast. Taking the base density to be proportional to $\exp[-1/(x(1-x))]$ for $0<x<1$ and zero outside yields smooth compactly supported densities, since $G=F$ near the support endpoints. An affine rescaling can put all observations and forecasts in $[0,1]$ without affecting calibration or $K$.
+
+On the support of $\chi$, both regimes are active for every interior $a$ (since $0<h(a)<1$ and $K<t<L$). Thus the two discrepancy functions, in the canonical density-based versions, are
+\[
+ E_C(a,t)=\chi(t)\sum_j\pi_j r_j(a),\qquad
+ E_T(a,t)=\chi(t)\frac{\sum_j\pi_j s_j r_j(a)}{\sum_j\pi_j s_j}.
+\]
+Outside the support of $\chi$ both discrepancies are zero, regardless of which regimes are active; at $F(t)=0,1$ the true conditional CDF agrees with it. This proves that cancellation of one weighted sum gives exact global calibration, not just calibration on a selected fibre.
+
+For exact CC choose $\pi_1=a_0$, $\pi_2=1-a_0$, $s_1=K$, $s_2=1$. The first sum vanishes identically. At $a_0$ and on the cutoff plateau the second approaches
+\[
+ \frac{Ka_0}{Ka_0+1-a_0}-a_0
+\]
+as $\kappa\uparrow1$, with $\delta$ and smoothing radius chosen accordingly. Indeed the two conditional probabilities tend to one and zero respectively. For exact TC choose $s_1=1$, $s_2=K$, and $\pi_1=Ka_0/(Ka_0+1-a_0)$, $\pi_2=1-\pi_1$. The scale-weighted regime probability of the first regime is then exactly $a_0$, so TC holds globally; the CC discrepancy approaches the same positive bound. Replacing each residual $r_j(v)$ by $-r_j(1-v)$ and constructing the positive example at $1-a_0$ preserves the slope margins and reverses the discrepancy at $a_0$, establishing sharpness of the lower endpoint for the same base law. The examples have continuous error functions on the common interior region, so their pointwise values are approached on sets of positive measure. This proves the essential-supremum statement. Finally let $K\to\infty$ with $a_0=1/(1+\sqrt K)$. No conditional probability discrepancy can exceed one, and $D(K)\to1$.
+
+\section{Exact checks and interpretation}
+The companion verifier uses rational arithmetic for unsmoothed tents with a piecewise linear cutoff (the same positivity proof holds almost everywhere for these absolutely continuous CDFs). It checks slope margins, cutoff derivative bounds, CDF validity at all breakpoints and exact weighted cancellations on a grid of levels and thresholds, including regions with only one active regime. A symbolic check is not required for the analytic proof; the code corroborates the explicit formulas in 120 rational construction cases and 16,650 interior fibre checks. For example at $K=81$, $a_0=1/10$, the upper bound is $4/5$. Choosing $\kappa=99/100$ gives a discrepancy $99/125=0.792$ in either direction. The conditional probability at a plateau threshold is $0.892$ instead of $0.1$. This is a synthetic population example, not measured climate forecast error.
+
+\section{Scope and priority}
+The scale reweighting, pointwise odds bounds and general bound are explicitly proved in \cite{ep}. The new statement is simultaneous global feasibility of sharp extremizing sequences, for the specified location--scale family and hence for the unrestricted continuous case. The prior manuscript source was retrieved from its public GitHub repository; Section 7 and the closing limits paragraph were checked. The prior authors explicitly distinguish their single-fibre bound from the global calibrated-system extremum. A bounded English literature screen found no identical sharpness construction; no certified worldwide priority is claimed. We do not solve sharpness within a fixed Gaussian family, integrated calibration errors, constraints on forecast accuracy, finite-sample power or climate-data validation. The location range $L$ may vary in the extremizing sequence; we make no sharpness claim at prescribed fixed $L$. The increasingly wide scale ratios and cutoff intervals are mathematical choices, not operationally typical assumptions.
+
+\paragraph{Attribution and rights.} Jingkun Zhang is the accountable human author. ChatGPT assisted literature screening, mathematical construction, verification and writing. AI systems are not scholarly authors. Original text and documentation CC BY 4.0, original code MIT, to the extent rights held. No external peer review.
+\begin{thebibliography}{9}
+\bibitem{ep} Anonymous (2026). Quantile and threshold calibration separate even for Gaussian forecasts. Evidence Press, Nov.\ 15, v0.1.0-candidate. \href{https://doi.org/10.5281/zenodo.24259222}{doi:10.5281/zenodo.24259222}. Proposition 7.2, Section 8 limits and public next projects item 2.
+\bibitem{gr} T. Gneiting and J. Resin (2023). Regression diagnostics meets forecast evaluation: conditional calibration, reliability diagrams, and coefficient of determination. \emph{Electronic Journal of Statistics}, 17, 3226--3286. \href{https://doi.org/10.1214/23-EJS2180}{doi:10.1214/23-EJS2180}.
+\bibitem{henzi} A. Henzi, J. F. Ziegel and T. Gneiting (2021). Isotonic distributional regression. \emph{JRSS Series B}, 83, 963--993. \href{https://doi.org/10.1111/rssb.12450}{doi:10.1111/rssb.12450}.
+\bibitem{cf} S. N. Cohen and E. Fausti (2024). Hyperbolic contractivity and the Hilbert metric on probability measures. \href{https://arxiv.org/abs/2309.02413}{arXiv:2309.02413v2}.
+\end{thebibliography}
+\end{document}
